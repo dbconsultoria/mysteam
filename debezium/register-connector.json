@@ -1,0 +1,31 @@
+{
+  "name": "mydb-connector",
+  "config": {
+    "connector.class": "io.debezium.connector.mysql.MySqlConnector",
+    "tasks.max": "1",
+
+    "database.hostname": "mysql_mydb",
+    "database.port": "3306",
+    "database.user": "myusr",
+    "database.password": "mypswd",
+    "database.server.id": "184054",
+
+    "topic.prefix": "mystream",
+    "database.include.list": "mydb",
+    "table.include.list": "mydb.tborders,mydb.tborderdetail,mydb.tbcustomers,mydb.tbproducts,mydb.tbcategories",
+
+    "schema.history.internal.kafka.bootstrap.servers": "kafka:29092",
+    "schema.history.internal.kafka.topic": "schema-changes.mydb",
+
+    "transforms": "unwrap",
+    "transforms.unwrap.type": "io.debezium.transforms.ExtractNewRecordState",
+    "transforms.unwrap.drop.tombstones": "false",
+    "transforms.unwrap.delete.handling.mode": "rewrite",
+
+    "snapshot.mode": "initial",
+
+    "tombstones.on.delete": "false",
+
+    "message.key.columns": "mydb.tborderdetail:orders,product"
+  }
+}
